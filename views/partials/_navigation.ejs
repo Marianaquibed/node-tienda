@@ -1,0 +1,39 @@
+<!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 py-lg-0 px-3 px-lg-0">
+        <a href="<%= url('index') %>" class="navbar-brand ms-lg-5">
+            <h1 class="m-0 text-uppercase text-dark"><i class="bi bi-shop fs-1 text-primary me-3"></i>Pet Shop</h1>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-0">
+                <a href="<%= url('index') %>" class="nav-item nav-link <%= route === 'index' ? 'active' : '' %>">Home</a>
+                <a href="<%= url('about') %>" class="nav-item nav-link <%= route === 'about' ? 'active' : '' %>">About</a>
+                <a href="<%= url('service') %>" class="nav-item nav-link <%= route === 'service' ? 'active' : '' %>">Service</a>
+                <a href="<%= url('product') %>" class="nav-item nav-link <%= route === 'product' ? 'active' : '' %>">Product</a>
+                <a href="<%= url('app_cart') %>" class="nav-item nav-link <%= route === 'app_cart' ? 'active' : '' %>">
+                    <i class="bi bi-cart"></i> Cart <span id="totalItems">(<%= totalItems %>)</span></a>                
+                <% if (user) { %>
+                <% if (user.roles.includes('ROLE_ADMIN')) { %><a href="<%= url('admin') %>" class="nav-item nav-link">Admin</a><% } %>
+                <a href="<%= url('app_logout') %>" class="nav-item nav-link"><%= user.email %> - Logout</a>
+                <% } else { %>
+                <a href="<%= url('app_login') %>" class="nav-item nav-link <%= route === 'app_login' ? 'active' : '' %>">Login</a>
+                <a href="<%= url('app_register') %>" class="nav-item nav-link <%= route === 'app_register' ? 'active' : '' %>">Register</a>
+                <% } %>
+
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                    <div class="dropdown-menu m-0">
+                        <a href="<%= url('price') %>" class="dropdown-item">Pricing Plan</a>
+                        <a href="<%= url('team') %>" class="dropdown-item">The Team</a>
+                        <a href="<%= url('testimonial') %>" class="dropdown-item">Testimonial</a>
+                        <a href="<%= url('blog') %>" class="dropdown-item">Blog Grid</a>
+                        <a href="<%= url('detail') %>" class="dropdown-item">Blog Detail</a>
+                    </div>
+                </div>
+                <a href="<%= url('contact') %>" class="nav-item nav-link nav-contact bg-primary text-white px-5 ms-lg-5">Contact <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->

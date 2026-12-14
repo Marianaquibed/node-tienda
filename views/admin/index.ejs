@@ -1,0 +1,29 @@
+<div class="container py-5">
+    <h1 class="display-5 text-uppercase mb-4">Admin</h1>
+    <h3>Products</h3>
+    <table class="table">
+        <% products.forEach(function(p){ %>
+        <tr><td><%= p.id %></td><td><%= p.name %></td><td><%= p.photo %></td><td><%= p.price %></td>
+            <td><form method="post" action="/admin/product/<%= p.id %>/delete"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>
+        <% }) %>
+    </table>
+    <form method="post" action="/admin/product" class="row g-2 mb-5">
+        <div class="col"><input name="name" class="form-control" placeholder="Name" required></div>
+        <div class="col"><input name="photo" class="form-control" placeholder="product-1.png" required></div>
+        <div class="col"><input name="price" type="number" step="0.01" class="form-control" placeholder="Price" required></div>
+        <div class="col-auto"><button class="btn btn-primary">Add</button></div>
+    </form>
+    <h3>Team</h3>
+    <table class="table">
+        <% team.forEach(function(t){ %>
+        <tr><td><%= t.id %></td><td><%= t.name %></td><td><%= t.photo %></td><td><%= t.designation %></td>
+            <td><form method="post" action="/admin/team/<%= t.id %>/delete"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>
+        <% }) %>
+    </table>
+    <form method="post" action="/admin/team" class="row g-2">
+        <div class="col"><input name="name" class="form-control" placeholder="Name" required></div>
+        <div class="col"><input name="photo" class="form-control" placeholder="team-1.jpg" required></div>
+        <div class="col"><input name="designation" class="form-control" placeholder="Designation" required></div>
+        <div class="col-auto"><button class="btn btn-primary">Add</button></div>
+    </form>
+</div>

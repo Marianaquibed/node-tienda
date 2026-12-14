@@ -1,0 +1,15 @@
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="border-start border-5 border-primary ps-5 mb-5" style="max-width: 600px;">
+            <h1 class="display-5 text-uppercase mb-0">Please sign in</h1>
+        </div>
+        <form method="post" action="/login">
+            <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+            <label for="inputEmail">Email</label>
+            <input type="email" value="<%= last_username %>" name="email" id="inputEmail" class="form-control" required autofocus>
+            <label for="inputPassword">Password</label>
+            <input type="password" name="password" id="inputPassword" class="form-control" required>
+            <button class="btn btn-lg btn-primary mt-3" type="submit">Sign in</button>
+        </form>
+    </div>
+</div>
